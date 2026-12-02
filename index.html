@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SORI · Plano da Primeira Edição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Mundo único da SORI: granito escuro, cerâmica clara, verde-floresta como painel.
+     Layout: coluna editorial de 1120px, fios finos no lugar de cartões, um só gesto forte (o ciclo peça → refil → coleção). */
+  --granito:#171916;
+  --granito-fundo:#10120f;
+  --pedra:#22241f;
+  --ceramico:#DCCCB5;
+  --cru:#EBE5D9;
+  --floresta:#243522;
+  --musgo:#93a078;
+  --fio:rgba(220,204,181,.18);
+  --texto:rgba(235,229,217,.82);
+  --texto-suave:rgba(235,229,217,.58);
+  --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --corpo:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--granito);color:var(--texto);font-family:var(--corpo);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--ceramico);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* tipografia */
+h1,h2,h3{font-family:var(--display);font-weight:300;color:var(--cru);margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.2vw,4.9rem);line-height:1.02;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--ceramico)}
+h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08}
+h3{font-size:1.55rem;line-height:1.2;font-weight:400}
+p{margin:0;max-width:62ch}
+.eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--musgo);font-weight:400}
+.lead{font-size:1.14rem;color:var(--texto)}
+.fine{font-size:.84rem;color:var(--texto-suave);line-height:1.55}
+.num{font-family:var(--display);font-weight:300;color:var(--ceramico);font-variant-numeric:lining-nums tabular-nums}
+
+/* navegação */
+header.bar{position:sticky;top:0;z-index:20;background:rgba(23,25,22,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cru)}
+.marca svg{width:26px;height:26px;fill:var(--ceramico)}
+.marca span{font-family:var(--display);font-size:1.35rem;letter-spacing:.42em;font-weight:400;padding-left:.1em}
+.bar nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--texto-suave);white-space:nowrap;padding:6px 0;transition:color .2s}
+.bar nav a:hover{color:var(--cru)}
+
+/* seções */
+section{padding:96px 0;border-bottom:1px solid var(--fio)}
+.head{display:grid;gap:18px;margin-bottom:52px}
+.head p{color:var(--texto)}
+
+/* hero */
+.hero{padding:72px 0 0;border-bottom:1px solid var(--fio)}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero .txt{display:grid;gap:26px;min-width:0}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.hero figcaption{margin-top:10px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid var(--fio)}
+.metrics div{padding:26px 24px 30px 0;display:grid;gap:4px}
+.metrics div+div{padding-left:24px;border-left:1px solid var(--fio)}
+.metrics .num{font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1}
+.metrics span:last-child{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--texto-suave)}
+
+/* ciclo: o gesto central da página */
+.modelo{background:var(--floresta);border-bottom:0}
+.ciclo{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:c}
+.ciclo article{padding:34px 32px 36px;border-top:1px solid rgba(220,204,181,.35);display:grid;gap:12px;align-content:start;position:relative;min-width:0}
+.ciclo article+article{border-left:1px solid rgba(220,204,181,.2)}
+.ciclo .passo{font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--ceramico)}
+.ciclo h3{font-size:1.9rem;font-weight:300}
+.ciclo p{color:rgba(235,229,217,.8);font-size:.98rem}
+.ciclo .papel{margin-top:6px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ceramico)}
+.ciclo article:not(:last-child)::after{content:"";position:absolute;top:-5px;right:-5px;width:9px;height:9px;border-radius:50%;background:var(--ceramico)}
+.tese{margin-top:44px;font-family:var(--display);font-style:italic;font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.35;color:var(--cru);max-width:34ch}
+
+/* galeria */
+.sub{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.sub+.galeria{margin-bottom:56px}
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.galeria button{all:unset;cursor:zoom-in;display:block;width:100%;overflow:hidden;background:var(--pedra)}
+.galeria button:focus-visible{outline:1px solid var(--ceramico);outline-offset:3px}
+.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s ease,opacity .3s}
+.galeria.larga img{aspect-ratio:3/2}
+.galeria button:hover img{transform:scale(1.03)}
+.galeria figure{margin:0;display:grid;gap:12px;align-content:start;min-width:0}
+.galeria h3{font-size:1.25rem}
+.galeria p{font-size:.9rem;color:var(--texto-suave);line-height:1.5}
+.tag{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--texto-suave);border:1px solid var(--fio);padding:4px 10px;border-radius:99px}
+
+/* processo */
+.processo{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.processo article{position:relative;min-width:0;background:var(--granito-fundo)}
+.processo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.processo .corpo{padding:22px 22px 30px;display:grid;gap:10px}
+.processo .n{font-family:var(--display);font-style:italic;color:var(--musgo);font-size:1rem}
+.processo h3{letter-spacing:.2em;text-transform:uppercase;font-size:1.05rem;font-weight:500;color:var(--ceramico)}
+.processo p{font-size:.92rem;line-height:1.55}
+
+/* listas e blocos */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.duas>div{min-width:0}
+.lista{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--fio)}
+.lista li{padding:15px 0 15px 30px;border-bottom:1px solid var(--fio);position:relative;font-size:.98rem}
+.lista li::before{content:"";position:absolute;left:4px;top:25px;width:12px;height:5px;border-radius:50%;background:var(--ceramico);opacity:.75}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-bottom:64px}
+.tres>div{display:grid;gap:10px;align-content:start;border-top:1px solid var(--ceramico);padding-top:20px;min-width:0}
+.tres p{font-size:.97rem}
+.aviso{margin-top:52px;padding:26px 30px;border-left:2px solid var(--ceramico);background:var(--pedra);font-size:.95rem}
+.aviso p{max-width:78ch}
+.aviso strong{color:var(--cru);font-weight:500}
+
+/* roadmap */
+.fases{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--fio);margin-bottom:56px}
+.fases article{padding:28px 24px 30px 0;display:grid;gap:10px;align-content:start;min-width:0}
+.fases article+article{padding-left:24px;border-left:1px solid var(--fio)}
+.fases .num{font-size:clamp(2.6rem,5vw,4rem);line-height:1}
+.fases p{font-size:.93rem}
+.arq{display:grid;gap:0;margin-top:16px;border-top:1px solid var(--fio)}
+.arq div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--fio);font-size:.97rem}
+.arq dt,.arq b{font-family:var(--display);font-style:italic;font-size:1.2rem;color:var(--ceramico);font-weight:400}
+
+/* simulador */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--fio)}
+.campos{padding:34px;display:grid;gap:18px;align-content:start;min-width:0}
+.campos fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.campos legend{padding:0;margin-bottom:16px;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--musgo)}
+.campos fieldset+fieldset{margin-top:22px}
+label{display:grid;gap:7px;font-size:.82rem;color:var(--texto-suave);line-height:1.35;align-content:end}
+input[type=number]{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(220,204,181,.4);color:var(--cru);font:300 1.5rem var(--display);font-variant-numeric:lining-nums tabular-nums;padding:4px 0 6px;border-radius:0}
+input[type=number]:focus{outline:0;border-bottom-color:var(--cru)}
+.saida{background:var(--floresta);padding:34px;display:grid;gap:22px;align-content:start;min-width:0}
+.saida .linha{display:grid;gap:2px;padding-bottom:20px;border-bottom:1px solid rgba(220,204,181,.22)}
+.saida .rot{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(235,229,217,.7)}
+.saida .num{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;color:var(--cru);overflow-wrap:anywhere}
+.saida .menor{font-size:1.5rem}
+.saida dl{margin:0;display:grid;gap:8px;font-size:.92rem}
+.saida dl div{display:flex;justify-content:space-between;gap:16px}
+.saida dd{margin:0;color:var(--cru);text-align:right;font-variant-numeric:tabular-nums}
+.neg{color:#e7a48f!important}
+
+/* prompts */
+.prompt{border-top:1px solid var(--fio);padding:30px 0}
+.prompt:last-of-type{border-bottom:1px solid var(--fio)}
+.prompt .topo{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.prompt pre{margin:0;white-space:pre-wrap;font:300 .9rem/1.65 var(--corpo);color:var(--texto);background:var(--granito-fundo);padding:24px 26px;max-height:230px;overflow:auto;border:1px solid var(--fio)}
+.btn{font:400 .72rem var(--corpo);letter-spacing:.22em;text-transform:uppercase;color:var(--granito);background:var(--ceramico);border:1px solid var(--ceramico);padding:13px 22px;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ceramico)}
+
+/* fecho */
+.fecho{border-bottom:0}
+.fecho .duas>div{border-top:1px solid var(--ceramico);padding-top:24px;display:grid;gap:14px;align-content:start}
+.fecho h3{font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:300}
+footer{border-top:1px solid var(--fio);padding:40px 0 56px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer p{max-width:70ch}
+
+/* visualizador */
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh}
+dialog::backdrop{background:rgba(8,9,7,.92)}
+dialog img{max-height:86vh;width:auto;max-width:100%;margin:0 auto}
+dialog form{display:flex;justify-content:flex-end;margin-bottom:10px}
+dialog button{background:none;border:1px solid var(--fio);color:var(--cru);font:400 .7rem var(--corpo);letter-spacing:.22em;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+
+@media (max-width:920px){
+  section{padding:68px 0}
+  .hero .grid,.duas,.sim{grid-template-columns:1fr}
+  .hero figure{max-width:520px}
+  .galeria,.processo,.fases{grid-template-columns:1fr 1fr}
+  .fases article:nth-child(3){padding-left:0;border-left:0}
+  .fases article:nth-child(n+3){border-top:1px solid var(--fio)}
+  .ciclo,.tres{grid-template-columns:1fr}
+  .ciclo article+article{border-left:0}
+  .ciclo article::after{display:none}
+  .tres{gap:28px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .bar nav{display:none}
+  .metrics{grid-template-columns:1fr}
+  .metrics div+div{padding-left:0;border-left:0;border-top:1px solid var(--fio)}
+  .galeria,.processo,.fases{grid-template-columns:1fr}
+  .fases article+article{padding-left:0;border-left:0;border-top:1px solid var(--fio)}
+  .campos,.saida{padding:24px 20px}
+  .campos fieldset{grid-template-columns:1fr}
+  .arq div{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.galeria img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="SORI, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="21" cy="7" rx="6.5" ry="3.6"/><path d="M3 18.5c9-2.6 24-3.6 34-2.2-8 3.4-24 4.6-34 2.2z"/><ellipse cx="20" cy="30" rx="13.5" ry="6.2"/></svg>
+      <span>SORI</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#modelo">Modelo</a>
+      <a href="#direcao">Direção</a>
+      <a href="#processo">Processo</a>
+      <a href="#mvp">MVP</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#numeros">Números</a>
+      <a href="#prompts">Prompts</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="grid">
+      <div class="txt">
+        <div class="eyebrow">Plano da primeira edição · perfumaria de interiores</div>
+        <h1>Começar pequeno.<br><em>Nascer exclusivo.</em></h1>
+        <p class="lead">Uma vela de alto padrão, com identidade olfativa autoral, dentro de uma peça de porcelana que permanece na casa depois que a cera termina.</p>
+        <p class="fine">Este plano organiza o lançamento da SORI em cinco frentes: o modelo de negócio, a direção criativa, o processo de produção, o caminho de 50 a 500 unidades e os números do primeiro lote.</p>
+      </div>
+      <figure>
+        <img src="img/hero-vela.webp" width="570" height="530" alt="Vela SORI em recipiente de cerâmica bege, de borda orgânica, acesa sobre uma pedra">
+        <figcaption class="fine">Referência visual das fundadoras. Forma e material ainda serão validados em protótipo.</figcaption>
+      </figure>
+    </div>
+    <div class="metrics">
+      <div><span class="num">01</span><span>Produto inaugural</span></div>
+      <div><span class="num">50</span><span>Unidades vendáveis</span></div>
+      <div><span class="num">R$ 150–180</span><span>Ticket da primeira compra</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="modelo" id="modelo">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" style="color:var(--ceramico)">01 · O modelo</div>
+      <h2>Dois produtos em um. <em>A peça fica, a vela volta.</em></h2>
+      <p class="lead">A cliente compra uma vez o objeto e muitas vezes o perfume. A porcelana abre a relação, o refil a mantém, e cada nova coleção dá um motivo para comprar outra peça.</p>
+    </div>
+    <div class="ciclo">
+      <article>
+        <span class="passo">Primeira compra</span>
+        <h3>A peça de porcelana</h3>
+        <p>Porcelana ornamental de luxo com a primeira vela já dentro. É o objeto de desejo: fica à mostra na casa e carrega a marca.</p>
+        <span class="papel">Papel: entrada e valor percebido</span>
+      </article>
+      <article>
+        <span class="passo">Compras seguintes</span>
+        <h3>O refil</h3>
+        <p>Quando a cera acaba, a cliente repõe só a vela, feita pela própria SORI e com encaixe testado na peça. Ticket menor, compra recorrente.</p>
+        <span class="papel">Papel: recorrência</span>
+      </article>
+      <article>
+        <span class="passo">Depois da validação</span>
+        <h3>As coleções</h3>
+        <p>Novas peças, cada vez mais elaboradas, lançadas em edições limitadas. Todas recebem o mesmo refil, então a base de clientes se soma.</p>
+        <span class="papel">Papel: expansão e desejo renovado</span>
+      </article>
+    </div>
+    <p class="tese">Por isso o refil precisa ser projetado junto com a primeira peça, mesmo que só seja vendido depois.</p>
+  </div>
+</section>
+
+<section id="direcao">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">02 · Direção criativa</div>
+      <h2>O luxo está <em>nos detalhes.</em></h2>
+      <p>O universo visual da SORI já aponta para um luxo natural e sensorial. Para o primeiro lote, escolham uma única linguagem de produto. As demais ideias ficam guardadas para as coleções.</p>
+    </div>
+
+    <div class="sub"><h3>Referências das fundadoras</h3><span class="tag">Toque para ampliar</span></div>
+    <div class="galeria">
+      <figure><button type="button" data-zoom="img/ref-universo.webp"><img loading="lazy" src="img/ref-universo.webp" width="1024" height="1280" alt="Painel de marca SORI: casa na floresta, ritual do chá, pedras empilhadas, paleta e vela em recipiente bege"></button><figcaption><h3>Universo sensorial</h3><p>Natureza, silêncio, pedra e luz quente. É o território emocional da marca.</p></figcaption></figure>
+      <figure><button type="button" data-zoom="img/ref-identidade.webp"><img loading="lazy" src="img/ref-identidade.webp" width="1280" height="853" alt="Identidade SORI em fundo escuro: sacola verde, caixas, quatro velas e paleta de cores"></button><figcaption><h3>Identidade e materiais</h3><p>Verde profundo, carvão, areia e acabamentos táteis.</p></figcaption></figure>
+      <figure><button type="button" data-zoom="img/ref-sistema.webp"><img loading="lazy" src="img/ref-sistema.webp" width="1280" height="853" alt="Identidade SORI em fundo claro: quatro velas em cores diferentes, caixas, sacola e etiquetas"></button><figcaption><h3>Sistema de marca</h3><p>Cores e apresentações possíveis no futuro. No MVP entra apenas uma.</p></figcaption></figure>
+      <figure><button type="button" data-zoom="img/ref-produto.webp"><img loading="lazy" src="img/ref-produto.webp" width="1169" height="1280" alt="Vela SORI de silhueta orgânica e caixa minimalista com cinta verde"></button><figcaption><h3>Produto e embalagem</h3><p>Silhueta orgânica e caixa minimalista. É a prioridade para prototipar.</p></figcaption></figure>
+    </div>
+
+    <div class="sub"><h3>Explorações complementares</h3><span class="tag">Geradas por IA</span></div>
+    <div class="galeria larga">
+      <figure><button type="button" data-zoom="img/exp-marfim.webp"><img loading="lazy" src="img/exp-marfim.webp" width="768" height="512" alt="Recipiente marfim com relevo ondulado e tampa decorativa"></button><figcaption><h3>Escultura em marfim</h3><p>Relevo orgânico e tampa decorativa. Uma peça de presença.</p></figcaption></figure>
+      <figure><button type="button" data-zoom="img/exp-espresso.webp"><img loading="lazy" src="img/exp-espresso.webp" width="768" height="512" alt="Recipiente de cerâmica em esmalte marrom escuro"></button><figcaption><h3>Cerâmica em espresso</h3><p>Silhueta simples e esmalte escuro. Sofisticação discreta.</p></figcaption></figure>
+      <figure><button type="button" data-zoom="img/exp-refil.webp"><img loading="lazy" src="img/exp-refil.webp" width="768" height="512" alt="Peça de cerâmica vazia ao lado de um refil de vela em copo próprio"></button><figcaption><h3>Sistema recarregável</h3><p>Peça permanente e refil em recipiente próprio para velas, com encaixe testado.</p></figcaption></figure>
+      <figure><button type="button" data-zoom="img/exp-presente.webp"><img loading="lazy" src="img/exp-presente.webp" width="768" height="512" alt="Caixa rígida clara com fita oliva ao lado de uma vela acesa"></button><figcaption><h3>Experiência de presente</h3><p>Caixa rígida, fita oliva e acabamento discreto. Valor percebido sem excesso.</p></figcaption></figure>
+    </div>
+    <p class="fine" style="margin-top:28px;max-width:78ch">Nenhuma imagem desta página é especificação técnica nem comprovação de segurança. Servem para alinhar a estética antes de prototipar.</p>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">03 · Processo</div>
+      <h2>Quatro etapas, <em>uma ficha por lote.</em></h2>
+      <p>Cada vela passa pelas mesmas quatro etapas. Registrar o que foi feito em cada uma é o que garante que o lote 2 saia igual ao lote 1.</p>
+    </div>
+    <div class="processo">
+      <article>
+        <img loading="lazy" src="img/proc-essencia.webp" width="414" height="741" alt="Mãos testando fragrância em fitas olfativas, com frascos âmbar e béquer">
+        <div class="corpo"><span class="n">um</span><h3>Essência</h3><p>Três direções olfativas comparadas em teste cego com 8 a 12 pessoas. Sai uma única fragrância vencedora, com boa projeção a quente.</p></div>
+      </article>
+      <article>
+        <img loading="lazy" src="img/proc-recipiente.webp" width="416" height="741" alt="Mãos fixando o pavio no centro de um recipiente de cerâmica">
+        <div class="corpo"><span class="n">dois</span><h3>Recipiente</h3><p>Uma peça própria para velas, com o encaixe do refil e o pavio definidos para o diâmetro. O conjunto é validado, não cada parte isolada.</p></div>
+      </article>
+      <article>
+        <img loading="lazy" src="img/proc-envase.webp" width="413" height="741" alt="Cera líquida sendo vertida no recipiente de cerâmica">
+        <div class="corpo"><span class="n">três</span><h3>Envase</h3><p>Pesos, proporções, lote e cura recomendada pelo fornecedor anotados na ficha de produção. Queima completa testada antes de vender.</p></div>
+      </article>
+      <article>
+        <img loading="lazy" src="img/proc-acabamento.webp" width="413" height="741" alt="Vela acesa diante de caixa clara com cinta verde, cartão e fita">
+        <div class="corpo"><span class="n">quatro</span><h3>Acabamento</h3><p>Caixa, cartão com a narrativa da fragrância e instruções de uso. É aqui que o preço de R$ 150 a 180 se justifica aos olhos da cliente.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="mvp">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">04 · O produto mínimo viável</div>
+      <h2>Uma assinatura, <em>não um catálogo.</em></h2>
+    </div>
+    <div class="tres">
+      <div><h3>Objeto de desejo</h3><p>Uma única peça reutilizável, acabamento impecável, embalagem refinada e refil compatível. Menos complexidade, a mesma qualidade percebida.</p></div>
+      <div><h3>Perfume autoral</h3><p>Uma fragrância exclusiva, equilibrada e consistente entre lotes. Intensidade não é sinônimo de sofisticação.</p></div>
+      <div><h3>Público específico</h3><p>Uma tribo inicial: quem valoriza interiores sofisticados, perfumaria de nicho e objetos de design. O perfil se refina com entrevistas, não com suposições.</p></div>
+    </div>
+    <div class="duas">
+      <div>
+        <h3>Antes das 50 unidades</h3>
+        <ul class="lista">
+          <li>Entrevistar 10 a 15 potenciais compradoras do nicho e testar intenção real de compra.</li>
+          <li>Produzir 6 a 12 protótipos que não serão vendidos, e mais se os testes pedirem.</li>
+          <li>Comparar três direções olfativas em teste cego com 8 a 12 pessoas.</li>
+          <li>Validar queima completa, recipiente, pavio, estabilidade, projeção e embalagem.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>O que precisa estar pronto</h3>
+        <ul class="lista">
+          <li>Uma fragrância vencedora, uma peça, uma embalagem e o preço definido.</li>
+          <li>Ficha de produção com pesos, lotes, fornecedores e custo real.</li>
+          <li>Fotos de produto, narrativa da fragrância, instruções de uso e canal de venda.</li>
+          <li>Refil projetado e testado com a peça. A venda do refil pode começar depois.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="aviso">
+      <p><strong>Segurança não é variável de economia.</strong> Prefiram um recipiente próprio para velas e validem o conjunto recipiente, cera, essência e pavio. Gesso e suportes impressos em plástico são alternativas decorativas, não componentes automaticamente seguros para queima. Usem a documentação do fornecedor, os limites de fragrância da categoria IFRA 12 e testes de queima. Protótipo sem validação não vai à venda.</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">05 · Roadmap</div>
+      <h2>Crescer por evidência, <em>não por estoque.</em></h2>
+      <p>Metas sugeridas por novo lote de velas completas, não acumuladas. Os prazos dependem da validação e do caixa.</p>
+    </div>
+    <div class="fases">
+      <article><span class="eyebrow">Fase 1 · piloto</span><span class="num">50</span><h3>Primeira edição</h3><p>Venda direta, lançamento limitado, feedback individual. Meta: vender 40 em até 45 dias, sem desconto agressivo.</p></article>
+      <article><span class="eyebrow">Fase 2 · repetição</span><span class="num">100</span><h3>Produto validado</h3><p>Repetir a assinatura, corrigir embalagem e produção. Iniciar refis em lote de 20 a 30, conforme a procura.</p></article>
+      <article><span class="eyebrow">Fase 3 · tração</span><span class="num">200</span><h3>Marca consolidada</h3><p>Padronizar fornecedores, testar canais parceiros e introduzir uma segunda fragrância em microlote de 30 a 50.</p></article>
+      <article><span class="eyebrow">Fase 4 · escala</span><span class="num">500+</span><h3>Portfólio seletivo</h3><p>Expandir somente as linhas lucrativas. Testar edições de coleção, presentes e distribuição seletiva.</p></article>
+    </div>
+    <div class="duas">
+      <div>
+        <h3>Critérios para avançar de fase</h3>
+        <ul class="lista">
+          <li>Giro de pelo menos 80% do lote em 45 dias.</li>
+          <li>Margem de contribuição positiva, idealmente de 45% ou mais.</li>
+          <li>Caixa suficiente para o próximo lote e para a operação.</li>
+          <li>Nenhuma falha crítica de segurança.</li>
+          <li>Na fase 2, medir recompra e procura real por refis.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Arquitetura futura</h3>
+        <div class="arq">
+          <div><b>Signature</b><span>O produto principal: a peça com a vela.</span></div>
+          <div><b>Refill</b><span>A recorrência.</span></div>
+          <div><b>Collection</b><span>Peças especiais e edições limitadas.</span></div>
+          <div><b>Atelier</b><span>Presentes e projetos exclusivos, depois da validação.</span></div>
+        </div>
+        <p class="fine" style="margin-top:14px">Nomes provisórios. As linhas não são lançadas ao mesmo tempo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="numeros">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">06 · Economia do lançamento</div>
+      <h2>Quanto custa <em>preservar o luxo?</em></h2>
+      <p>Simulador editável. Os valores iniciais são hipóteses para discussão, não cotações. Troquem pelos custos reais antes de comprar qualquer insumo.</p>
+    </div>
+    <div class="sim">
+      <form class="campos" id="simulador" autocomplete="off">
+        <fieldset>
+          <legend>Primeiro lote · peça com vela</legend>
+          <label for="q">Unidades produzidas<input id="q" type="number" inputmode="numeric" min="1" step="1" value="50"></label>
+          <label for="s">Unidades vendidas<input id="s" type="number" inputmode="numeric" min="0" step="1" value="50"></label>
+          <label for="p">Preço (R$)<input id="p" type="number" inputmode="decimal" min="0" value="165"></label>
+          <label for="c">Custo completo por unidade (R$)<input id="c" type="number" inputmode="decimal" min="0" value="55"></label>
+          <label for="v">Despesas variáveis sobre a venda (%)<input id="v" type="number" inputmode="decimal" min="0" max="100" value="12"></label>
+          <label for="f">Investimento inicial fixo (R$)<input id="f" type="number" inputmode="decimal" min="0" value="800"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Refil · a recompra</legend>
+          <label for="rp">Preço do refil (R$)<input id="rp" type="number" inputmode="decimal" min="0" value="79"></label>
+          <label for="rc">Custo do refil (R$)<input id="rc" type="number" inputmode="decimal" min="0" value="28"></label>
+          <label for="rr">Clientes que compram refil (%)<input id="rr" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+          <label for="rn">Refis por cliente no período<input id="rn" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+        </fieldset>
+      </form>
+      <div class="saida" aria-live="polite">
+        <div class="linha"><span class="rot">Receita das unidades vendidas</span><span class="num" id="rev"></span></div>
+        <div class="linha"><span class="rot">Margem de contribuição por unidade</span><span class="num" id="margin"></span></div>
+        <div class="linha"><span class="rot">Saldo de caixa após o lote e o investimento</span><span class="num" id="cash"></span></div>
+        <dl>
+          <div><dt>Capital inicial necessário</dt><dd id="cap"></dd></div>
+          <div><dt>Vendas para recuperar o caixa</dt><dd id="be"></dd></div>
+          <div><dt>Estoque restante</dt><dd id="est"></dd></div>
+        </dl>
+        <div class="linha" style="border-bottom:0;padding:18px 0 0;border-top:1px solid rgba(220,204,181,.22)">
+          <span class="rot">O que o refil acrescenta</span>
+          <span class="num menor" id="refil"></span>
+          <span class="fine" id="refilx" style="color:rgba(235,229,217,.7)"></span>
+        </div>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:22px;max-width:92ch">O custo por unidade inclui peça, cera, fragrância, pavio, refil quando incluso, embalagem, mão de obra e perdas. Despesas variáveis são tributos, taxas, comissões, custo de aquisição e frete subsidiado, convertidos em percentual. Investimento fixo cobre protótipos, ferramentas, fotos e lançamento. O saldo não é lucro contábil: estoque não vendido continua sendo ativo, e despesas fixas futuras não entram na conta. O bloco do refil aplica as mesmas despesas variáveis e não soma ao saldo do lote.</p>
+  </div>
+</section>
+
+<section id="prompts">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">07 · Ferramentas para as fundadoras</div>
+      <h2>Transformar inspiração <em>em decisões.</em></h2>
+      <p>Abram o ChatGPT, anexem as imagens de referência e colem o primeiro prompt. O segundo estrutura a assinatura olfativa. A IA apoia a decisão. A avaliação sensorial e os testes técnicos continuam sendo de vocês.</p>
+    </div>
+
+    <div class="prompt">
+      <div class="topo"><h3>Prompt 01 · Design, fornecedores e viabilidade</h3><button class="btn" type="button" data-copy="prompt1">Copiar prompt</button></div>
+      <pre id="prompt1" tabindex="0">Atue como especialista em desenvolvimento de produtos de luxo, velas aromáticas e gestão de pequenos negócios no Brasil. Somos uma marca iniciante com orçamento limitado. Queremos lançar 50 unidades vendáveis de um único produto, com preço entre R$ 150 e R$ 180, louça reutilizável compatível com refil e fragrância autoral de alta projeção. Analise as imagens anexadas como referências estéticas, sem presumir materiais ou dimensões. Pergunte sobre orçamento, cidade, fornecedores, equipamentos, tamanho, peso de cera, público, canal de venda e capacidade de produção quando necessário. Proponha até três soluções construtivas com aparência premium, priorizando segurança e menor custo total. Pesquise preços atuais no Brasil com links, data, quantidade mínima e frete quando disponível; diferencie cotação de estimativa. Monte uma tabela por componente (louça, cera, fragrância, pavio, embalagem, mão de obra, perdas e frete), investimento fixo e capital necessário para 50 unidades mais protótipos. Compare cenários econômico, equilibrado e premium, preços de R$ 150, 165 e 180, margem de contribuição, ponto de equilíbrio e caixa se vender 60%, 80% ou 100% do lote. Inclua custos do refil, taxas, impostos, aquisição de clientes e frete subsidiado sem duplicidade. Identifique o que reduzir sem comprometer o luxo e o que não economizar. Sinalize requisitos de segurança, documentação e testes completos de queima antes da venda. Termine com uma lista de compras, próximos passos e dados que ainda precisam ser confirmados. Não invente fornecedores, preços nem certificações.</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="topo"><h3>Prompt 02 · Assinatura olfativa</h3><button class="btn" type="button" data-copy="prompt2">Copiar prompt</button></div>
+      <pre id="prompt2" tabindex="0">Atue como consultor de perfumaria de nicho aplicada a velas e desenvolvimento sensorial. Quero criar uma fragrância autoral para a primeira vela premium da minha marca, com preço entre R$ 150 e R$ 180, forte projeção aromática a quente, identidade sofisticada e equilíbrio. Primeiro me pergunte sobre o público, ambientes, referências olfativas, emoções desejadas, essências disponíveis, fornecedores, tipo de cera, pavio, diâmetro do recipiente e orçamento. Com base nas respostas, proponha três territórios olfativos distintos, cada um com conceito, famílias, notas de saída/coração/fundo e perfil de cliente; explique como evitar aromas genéricos. Sugira uma matriz pequena de amostras para comparar proporções da mistura aromática, sem estabelecer dosagem total insegura: use os limites documentados para cada fragrância, a categoria IFRA 12 aplicável, a compatibilidade com a cera e avaliação da mistura final. Solicite fichas técnicas e de segurança quando faltarem. Diferencie intensidade a frio, projeção a quente, equilíbrio, persistência e comportamento de queima. Monte um protocolo de teste cego, em condições equivalentes, com escala de 1 a 5 para identidade, sofisticação, projeção, conforto e intenção de compra ao preço proposto. Oriente como registrar lote, proporções, cura recomendada pelo fornecedor, custo, pavio e resultados. Exija avaliação de queima completa e segurança do conjunto antes de venda. Ajude a selecionar uma única fragrância vencedora e criar uma narrativa de marca sem alegações terapêuticas ou garantias não testadas.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="fecho" id="proximo-passo">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Próximo passo</div>
+      <h2>Uma decisão <em>e uma ação.</em></h2>
+    </div>
+    <div class="duas">
+      <div>
+        <span class="eyebrow">A decisão</span>
+        <h3>Para quem é, quanto podem investir e o que a fragrância deve fazer sentir.</h3>
+        <p>Perfil exato da compradora, orçamento máximo e sensação desejada. Territórios para explorar: amadeirado mineral, floral cremoso ou âmbar sofisticado. São pontos de partida criativos, não fórmulas.</p>
+      </div>
+      <div>
+        <span class="eyebrow">A ação</span>
+        <h3>Conversar com 10 a 15 compradoras do nicho antes de comprar qualquer insumo.</h3>
+        <p>É a etapa mais barata do plano e a que mais muda as seguintes: confirma o preço, orienta a fragrância e mostra se o refil interessa de verdade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fine">SORI · Plano da Primeira Edição. Metas, custos e nomes de linhas são sugestões para discussão, não previsões nem resultados comprovados.</p>
+    <p class="fine">Consultoria: Douglas Lopes Rodrigues</p>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="Imagem ampliada">
+  <form method="dialog"><button>Fechar</button></form>
+  <img id="zoomimg" alt="">
+</dialog>
+
+<script>
+(function(){
+  var ids=['q','s','p','c','v','f','rp','rc','rr','rn'];
+  var $=function(id){return document.getElementById(id)};
+  var brl=function(x){return x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var pct=function(x){return x.toFixed(1).replace('.',',')+'%'};
+  function val(id){return Math.max(0,Number($(id).value)||0)}
+  function sinal(el,x){el.classList.toggle('neg',x<0)}
+
+  function calc(){
+    var q=Math.max(1,Math.floor(val('q'))),s=Math.min(q,Math.floor(val('s'))),p=val('p'),c=val('c'),
+        v=Math.min(100,val('v'))/100,f=val('f'),
+        rp=val('rp'),rc=val('rc'),rr=Math.min(100,val('rr'))/100,rn=Math.floor(val('rn'));
+    $('s').max=q;
+    var rev=s*p, liq=p*(1-v), cm=liq-c, cash=rev*(1-v)-q*c-f, cap=q*c+f;
+    var be=liq>0?Math.ceil(cap/liq):Infinity;
+    $('rev').textContent=brl(rev);
+    $('margin').textContent=brl(cm)+' · '+pct(p?100*cm/p:0); sinal($('margin'),cm);
+    $('cash').textContent=brl(cash); sinal($('cash'),cash);
+    $('cap').textContent=brl(cap);
+    $('be').textContent=isFinite(be)?be+(be>q?' (acima do lote)':' de '+q):'inviável neste cenário';
+    $('est').textContent=(q-s)+' un.';
+    var refis=Math.round(s*rr*rn), rcm=rp*(1-v)-rc, rtot=refis*rcm;
+    $('refil').textContent=(rtot>=0?'+ ':'')+brl(rtot); sinal($('refil'),rtot);
+    $('refilx').textContent=refis+' refis vendidos · margem de '+brl(rcm)+' por refil ('+pct(rp?100*rcm/rp:0)+')';
+  }
+
+  function start(data){
+    ids.forEach(function(id){
+      if(data&&data[id]!=null)$(id).value=data[id];
+      $(id).addEventListener('input',calc);
+    });
+    calc();
+  }
+  $('simulador').addEventListener('submit',function(e){e.preventDefault()});
+  var hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot)hot.snapshot(function(){var o={};ids.forEach(function(id){o[id]=$(id).value});return o});
+  if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=$(btn.dataset.copy),txt=el.textContent,orig='Copiar prompt';
+      function ok(){btn.textContent='Copiado';setTimeout(function(){btn.textContent=orig},1800)}
+      function fallback(){
+        var r=document.createRange();r.selectNodeContents(el);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+        try{if(document.execCommand('copy'))return ok()}catch(e){}
+        btn.textContent='Selecionado: use Ctrl+C';setTimeout(function(){btn.textContent=orig},3000);
+      }
+      try{navigator.clipboard.writeText(txt).then(ok,fallback)}catch(e){fallback()}
+    });
+  });
+
+  var dlg=$('zoom'),zi=$('zoomimg');
+  document.querySelectorAll('[data-zoom]').forEach(function(b){
+    b.addEventListener('click',function(){
+      zi.src=b.dataset.zoom;zi.alt=b.querySelector('img').alt;
+      if(dlg.showModal)dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+})();
+</script>
+</body>
+</html>
